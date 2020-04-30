@@ -60,17 +60,23 @@ Ara crearem la vista per a les dades filtrades, per a aixó posarem el següent 
 </tr>
 @endforeach
 </table>`
+
 Al controlador també haurem de posar les dades que estan entrant.
+
 > `public function postShow(){
         $any = Request::input('selectAny');
         $barri = Request::input('selectBarri');
         $anyQuery = DB::table('alquilers')->where('nom_barri', $barri)->where('any', $any)->get();
         return view('catalog.show', array('alquilers' => $anyQuery));
     }`
-Aquó haurem de fer una altre import.
+
+Aquí haurem de fer una altre import.
+
 > `use Request;`
+
 Això farà que poguem saber les dades que se'ns han enviat desde la pagina del filtre.
-Al fitxer routes també s'hauràn d'afegir les noves rutes per les vistes
+Al fitxer routes també s'hauràn d'afegir les noves rutes per les vistes.
+
 > `Route::get('/catalog/search', 'CatalogController@getSearch');
 
 Route::get('/catalog/create', 'CatalogController@getCreate');`
