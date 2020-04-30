@@ -1,5 +1,3 @@
-
-## Filtrar datasets
 En aquest punt explicarem com filtrar el dataset que tenim amb tota la informació dels alquilers.
 
 El primer que hem de fer es crear una vista amb els valors que anem a filtrar.
