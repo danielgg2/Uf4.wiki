@@ -33,7 +33,7 @@ Hem de recordar fer el import de DB al nostre controlador.
 > `use Illuminate\Support\Facades\DB;`
 
 Un cop fet tots els passos anteriors ja podem veure la vista correctament.
-![La vista que hem creat del filtre](<img src="https://i.ibb.co/c3c4sqq/Screenshot-1.png" alt="Screenshot-1" border="0">)
+![La vista que hem creat del filtre](https://i.ibb.co/c3c4sqq/Screenshot-1.png)
 
 Ara crearem la vista per a les dades filtrades, per a aixó posarem el següent codi.
 > `<table class="table text-center">
@@ -69,4 +69,8 @@ Al controlador també haurem de posar les dades que estan entrant.
     }`
 Aquó haurem de fer una altre import.
 > `use Request;`
-Això farà que poguem saber les dades que se'ns han enviat desde la pagina del filtre
+Això farà que poguem saber les dades que se'ns han enviat desde la pagina del filtre.
+Al fitxer routes també s'hauràn d'afegir les noves rutes per les vistes
+> `Route::get('/catalog/search', 'CatalogController@getSearch');
+
+Route::get('/catalog/create', 'CatalogController@getCreate');`
