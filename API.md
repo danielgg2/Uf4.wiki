@@ -35,8 +35,10 @@ Hem de recordar fer el import de DB al nostre controlador.
 Un cop fet tots els passos anteriors ja podem veure la vista correctament.
 ![La vista que hem creat del filtre](https://i.ibb.co/c3c4sqq/Screenshot-1.png)
 
-Ara crearem la vista per a les dades filtrades, per a aixó posarem el següent codi.
-> `<table class="table text-center">
+Ara crearem la vista per a les dades filtrades, per a aixó posarem una taula com aquesta.
+
+
+<table class="table text-center">
 <tr>
     <th>Any</th>
     <th>Trimestre</th>
@@ -47,7 +49,6 @@ Ara crearem la vista per a les dades filtrades, per a aixó posarem el següent 
     <th>Lloguer Mitjà</th>
     <th>Preu</th>
 </tr>
-@foreach( $alquilers as $key => $alquiler )
 <tr>
     <td>{{$alquiler->any}}</td>
     <td>{{$alquiler->trimestre}}</td>
@@ -58,8 +59,8 @@ Ara crearem la vista per a les dades filtrades, per a aixó posarem el següent 
     <td>{{$alquiler->lloguer_mitja}}</td>
     <td>{{$alquiler->preu}}</td>
 </tr>
-@endforeach
-</table>`
+</table>
+
 
 Al controlador també haurem de posar les dades que estan entrant.
 
