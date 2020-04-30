@@ -4,7 +4,7 @@ En aquest punt explicarem com filtrar el dataset que tenim amb tota la informaci
 
 El primer que hem de fer es crear una vista amb els valors que anem a filtrar.
 
-`<form action="show" method="post">
+> `<form action="show" method="post">
         {{ csrf_field() }}
         {{method_field('POST')}}
             <select class="" name="selectBarri" id="selectBarri">
@@ -22,11 +22,51 @@ El primer que hem de fer es crear una vista amb els valors que anem a filtrar.
 
 Un cop creada la vista al controlador haurem de passar les dades necessaries.
 
-`public function getSearch(){
+> `public function getSearch(){
         $barris = DB::table('alquilers')->groupBy('nom_barri')->get('nom_barri');
         $anys = DB::table('alquilers')->groupBy('any')->get('any');
         return view('catalog.search', array('barris'=>$barris), array('anys'=>$anys));
     }`
 
-Hem de recordar fer el import de DB al nostre controlador
-`use Illuminate\Support\Facades\DB;`
+Hem de recordar fer el import de DB al nostre controlador.
+
+> `use Illuminate\Support\Facades\DB;`
+
+Un cop fet tots els passos anteriors ja podem veure la vista correctament.
+![La vista que hem creat del filtre](https://ibb.co/g9MkcYY)
+
+Ara crearem la vista per a les dades filtrades, per a aixó posarem el següent codi.
+> `<table class="table text-center">
+<tr>
+    <th>Any</th>
+    <th>Trimestre</th>
+    <th>Codi Districte</th>
+    <th>Nom Districte</th>
+    <th>Codi Barri</th>
+    <th>Nom Barri</th>
+    <th>Lloguer Mitjà</th>
+    <th>Preu</th>
+</tr>
+@foreach( $alquilers as $key => $alquiler )
+<tr>
+    <td>{{$alquiler->any}}</td>
+    <td>{{$alquiler->trimestre}}</td>
+    <td>{{$alquiler->codi_districte}}</td>
+    <td>{{$alquiler->nom_districte}}</td>
+    <td>{{$alquiler->codi_barri}}</td>
+    <td>{{$alquiler->nom_barri}}</td>
+    <td>{{$alquiler->lloguer_mitja}}</td>
+    <td>{{$alquiler->preu}}</td>
+</tr>
+@endforeach
+</table>`
+Al controlador també haurem de posar les dades que estan entrant.
+> `public function postShow(){
+        $any = Request::input('selectAny');
+        $barri = Request::input('selectBarri');
+        $anyQuery = DB::table('alquilers')->where('nom_barri', $barri)->where('any', $any)->get();
+        return view('catalog.show', array('alquilers' => $anyQuery));
+    }`
+Aquó haurem de fer una altre import.
+> `use Request;`
+Això farà que poguem saber les dades que se'ns han enviat desde la pagina del filtre
