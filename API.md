@@ -81,3 +81,6 @@ Al fitxer routes també s'hauràn d'afegir les noves rutes per les vistes.
 > `Route::get('/catalog/search', 'CatalogController@getSearch');
 
 Route::get('/catalog/create', 'CatalogController@getCreate');`
+
+Ja tindrem la vista filtrada
+![Així quedaría la taula filtrada](https://i.ibb.co/JxN2Ywt/Screenshot-2.png)
