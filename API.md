@@ -33,7 +33,7 @@ Hem de recordar fer el import de DB al nostre controlador.
 > `use Illuminate\Support\Facades\DB;`
 
 Un cop fet tots els passos anteriors ja podem veure la vista correctament.
-![La vista que hem creat del filtre](https://ibb.co/g9MkcYY)
+![La vista que hem creat del filtre](<img src="https://i.ibb.co/c3c4sqq/Screenshot-1.png" alt="Screenshot-1" border="0">)
 
 Ara crearem la vista per a les dades filtrades, per a aixó posarem el següent codi.
 > `<table class="table text-center">
